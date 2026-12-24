@@ -39,7 +39,7 @@ div.pic{display:grid;place-items:center;color:var(--navy)}div.pic svg{width:35%}
 .s{color:var(--soft);font-size:16px}
 .tag{justify-self:start;font-size:15px;padding:2px 8px;border-radius:3px;background:var(--pale);color:var(--navy)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tag.over{background:#fde8e6;color:#9b1c1c;font-weight:700}
-.tag.sudah{background:var(--navy);color:#fff}.tag.coret{text-decoration:line-through}
+.tag.sudah{background:var(--navy);color:#fff}.tag.coret{background:#b91c1c;color:#fff;font-weight:700}.card:has(.tag.coret){border:2px solid #b91c1c}
 .empty{background:var(--pale);padding:28px;display:grid;gap:12px;justify-items:start}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}
 th{background:var(--pale);color:var(--navy)}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -125,7 +125,7 @@ function draw(){
  const L=shown();
  $('list').innerHTML=!homes.length?`<div class="empty"><h2>Belum ada rumah di daftar</h2><p>${edit?'Mulai dari satu rumah yang sudah atau akan kamu survey. Nama saja cukup, sisanya bisa dilengkapi nanti.':'Rumah akan muncul di sini setelah ditambahkan.'}</p>${edit?'<button class="go" type="button" data-add>Tambah rumah pertama</button>':''}</div>`
  :!L.length?'<div class="empty"><h2>Tidak ada yang cocok</h2><p>Coba kata pencarian atau status lain.</p></div>'
- :table?`<div class="scroll"><table><thead><tr>${['Rumah','Daerah','Harga','Tanah','Bangunan','Kamar','Sertifikat','Nilai','Status'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${L.map(h=>`<tr>${[['Rumah',`<button type="button" data-id="${esc(h.id)}">${esc(h.nama)}</button>`],['Daerah',esc(daerah(h))],['Harga',esc(hrg(h))+(over(h)?' <span class="tag over">Overbudget</span>':'')],['Tanah',h.lt?esc(h.lt)+' m²':'-'],['Bangunan',h.lb?esc(h.lb)+' m²':'-'],['Kamar',h.kt||h.km?`${esc(h.kt||'-')} tidur, ${esc(h.km||'-')} mandi`:'-'],['Sertifikat',esc(h.surat||'-')],['Nilai',stars(h.nilai)||'-'],['Status',esc(ST[h.status])]].map(([l,v])=>`<td data-l="${l}"><span>${v}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+ :table?`<div class="scroll"><table><thead><tr>${['Rumah','Daerah','Harga','Tanah','Bangunan','Kamar','Sertifikat','Nilai','Status'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${L.map(h=>`<tr>${[['Rumah',`<button type="button" data-id="${esc(h.id)}">${esc(h.nama)}</button>`],['Daerah',esc(daerah(h))],['Harga',esc(hrg(h))+(over(h)?' <span class="tag over">Overbudget</span>':'')],['Tanah',h.lt?esc(h.lt)+' m²':'-'],['Bangunan',h.lb?esc(h.lb)+' m²':'-'],['Kamar',h.kt||h.km?`${esc(h.kt||'-')} tidur, ${esc(h.km||'-')} mandi`:'-'],['Sertifikat',esc(h.surat||'-')],['Nilai',stars(h.nilai)||'-'],['Status',h.status==='coret'?'<span class="tag coret">Dicoret</span>':esc(ST[h.status])]].map(([l,v])=>`<td data-l="${l}"><span>${v}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  :areas(L).map(a=>{const G=L.filter(h=>daerah(h)===a);return `<section class="grp"><h2>${esc(a)} <span>${G.length} rumah</span></h2><div class="grid">${G.map(card).join('')}</div></section>`}).join('');
 }
 function detail(id){
