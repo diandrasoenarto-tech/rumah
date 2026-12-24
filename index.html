@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Pilihan rumah keluarga</title>
+<meta name="claude:search" content="Daftar rumah yang akan dan sudah disurvey, untuk dilihat bersama keluarga. Pemilik menambah rumah, foto, harga, ukuran, jadwal survey, plus minus dan nilai; keluarga melihat, menyaring per status dan daerah, dan membandingkan. Kartu foto dikelompokkan per daerah, tampilan sederhana putih, biru muda dan biru tua. Nama lain: house hunting tracker, daftar survey rumah.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="css">
+:root{color-scheme:light;--bg:#fff;--ink:#14243a;--soft:#4d6079;--line:#c3d5e8;--pale:#e4f0fb;--navy:#143a6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.15}h2{font-size:24px;line-height:1.2}h3{font-size:19px;line-height:1.3}
+h1,h2,h3,p,a,dd{overflow-wrap:anywhere}
+.in{max-width:1160px;margin:auto;padding-inline:16px}
+header{background:var(--navy);color:#fff;padding-block:22px}
+#sum{margin-top:6px}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:5px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.go{background:var(--navy);color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #4a90d9;outline-offset:2px}
+[hidden]{display:none!important}
+.top{background:var(--pale);border-bottom:1px solid var(--line);padding-block:16px;margin-bottom:26px}
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.areas button{font-weight:400;padding-inline:12px}
+.areas button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
+.bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;align-items:end}
+.bar label{grid-column:auto;font-weight:400}
+.bar button{width:100%}
+@media(min-width:800px){.bar{grid-template-columns:1fr 1fr 1.4fr auto auto}}
+input,select,textarea{min-height:44px;padding:9px 10px;border:1px solid #7f9cbc;border-radius:5px;background:#fff;width:100%}
+#list{padding-bottom:56px}
+.grp{margin-bottom:38px}.grp h2{color:var(--navy);padding-bottom:8px;margin-bottom:16px;border-bottom:2px solid var(--navy)}.grp h2 span{font-weight:400;font-size:17px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;padding:0;border-color:var(--line);overflow:hidden;font-weight:400;color:var(--ink)}
+.card:hover{border-color:var(--navy)}
+.pic{aspect-ratio:4/3;background:var(--pale);width:100%;object-fit:cover;display:block}
+div.pic{display:grid;place-items:center;color:var(--navy)}div.pic svg{width:35%}
+.tx{padding:14px;display:grid;gap:5px;width:100%}
+.price{font-size:23px;font-weight:700;line-height:1.25;color:var(--navy)}
+.s{color:var(--soft);font-size:16px}
+.tag{justify-self:start;font-size:15px;padding:2px 8px;border-radius:3px;background:var(--pale);color:var(--navy)}
+.tag.sudah{background:var(--navy);color:#fff}.tag.coret{text-decoration:line-through}
+.empty{background:var(--pale);padding:28px;display:grid;gap:12px;justify-items:start}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}
+th{background:var(--pale);color:var(--navy)}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td button{min-height:44px;padding:0;border:0;background:none;text-align:left;justify-content:flex-start;text-decoration:underline}
+dialog{border:0;padding:0;width:min(720px,100%);max-width:100%;max-height:100dvh;background:#fff;color:var(--ink);border-radius:6px}
+dialog::backdrop{background:#0b1e38b8}
+.pad{padding:18px;display:grid;gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--pale)}
+.gal img,.gal video{flex:0 0 100%;width:100%;height:min(115vw,60dvh);object-fit:contain;scroll-snap-align:center}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px;margin:0;background:var(--pale);padding:14px}
+dt{color:var(--soft);font-size:15px}dd{margin:0;font-weight:700}
+.pre{white-space:pre-wrap}
+.pm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.pm:empty{display:none}
+form .f{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+label{display:grid;gap:5px;font-weight:700;font-size:16px;align-content:start;grid-column:span 6}
+label *{font-weight:400}label.h{grid-column:span 3}label.t{grid-column:span 2}
+.th{display:flex;flex-wrap:wrap;gap:10px}.th div{display:grid;gap:4px}.th img,.th video{width:104px;height:78px;object-fit:cover}.th button{font-size:15px;padding:4px 8px}
+#toast{position:fixed;inset-inline:16px;bottom:20px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:5px}
+@media(max-width:600px){h1{font-size:28px}thead{display:none}tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}td{display:grid;grid-template-columns:7em minmax(0,1fr);border:0;padding:3px 0}td::before{content:attr(data-l);color:var(--soft)}}
+</style></head><body>
+<div id="root">
+<header><div class="in"><h1>Pilihan rumah keluarga</h1><p id="sum"></p></div></header>
+<main><div class="top"><div class="in"><div class="areas" id="areas" role="group" aria-label="Daerah"></div>
+<div class="bar"><label>Status<select id="stat"></select></label>
+<label>Urutkan<select id="sort"><option value="baru">Terbaru ditambah</option><option value="murah">Harga termurah</option><option value="tanah">Tanah terluas</option><option value="nilai">Nilai tertinggi</option><option value="jadwal">Jadwal survey</option></select></label>
+<label>Cari<input id="q" type="search" placeholder="Nama atau lokasi"></label>
+<button id="mode" type="button">Bandingkan</button><button id="add" class="go" type="button" hidden>Tambah rumah</button></div></div></div>
+<div id="list" class="in"></div></main>
+<dialog id="det" aria-label="Detail rumah"></dialog><dialog id="edit" aria-label="Isi data rumah"></dialog>
+<div id="toast" role="status" hidden></div>
+</div>
+<script type="application/json" id="data">[{"id": "sp0064", "dibuat": 1798040906758, "u": 1798046663078, "status": "sudah", "nama": "Permata Adora Blok B-3 No. 25", "harga": 1325000000, "lokasi": "Permata Adora, Sektor 9 Bintaro Jaya", "lt": 72, "lb": 41, "lantai": "1,5", "kt": 2, "km": 1, "mobil": 1, "surat": "SHM", "listrik": 2200, "catatan": "Harga masih bisa nego.\nAir PAM.\nKode iklan: SP 0064.", "foto": ["media/sp0064-1.jpg", "media/sp0064-2.jpg", "media/sp0064-3.jpg", "media/sp0064-4.jpg", "media/sp0064-5.jpg", "media/sp0064-6.jpg", "media/sp0064-video1.mp4", "media/sp0064-video2.mp4"], "daerah": "Bintaro"}, {"id": "sp1596", "dibuat": 1798041200095, "u": 1798046663078, "status": "rencana", "nama": "U Ville", "harga": 1250000000, "lt": 60, "lb": 33, "lantai": "1", "kt": 2, "km": 1, "mobil": 1, "surat": "SHM", "listrik": 2200, "catatan": "Harga masih bisa nego menurut data agen.\nAir PAM.\nKode iklan: SP 1596.", "iklan": "https://listing.sunteaproperty.com/foto?id=SP%201596", "foto": ["media/sp1596-1.jpg", "media/sp1596-2.jpg", "media/sp1596-3.jpg", "media/sp1596-4.jpg", "media/sp1596-5.jpg", "media/sp1596-6.jpg", "media/sp1596-7.jpg"], "lokasi": "U Ville, Bintaro Jaya", "daerah": "Bintaro"}, {"id": "cirendeu60", "nama": "Cirendeu, cluster LT 60", "lokasi": "Cirendeu", "lt": 60, "lb": 72, "lantai": "2", "kt": 2, "km": 2, "mobil": 1, "surat": "SHM", "plus": "Semi furnished: 3 AC, kitchen set, sofa, meja makan, lemari pakaian, water heater, mesin cuci, kompor tanam dan cooker hood.\nDi dalam cluster.\n3 km dari MRT Lebak Bulus (menurut iklan).", "catatan": "Harga belum terbaca lengkap di screenshot.\nCarport 1 mobil + 1 motor.\nHadap selatan.\nIklan Threads 11 Juni 2026.", "kontak": "MRT House, @mrthouse di Threads", "foto": ["media/cirendeu60-1.jpg", "media/cirendeu60-2.jpg"], "status": "rencana", "dibuat": 1798041703866, "u": 1798046663078, "daerah": "Cirendeu"}, {"id": "cinere84", "nama": "Gandul Cinere, cluster LT 84", "harga": 1400000000, "lokasi": "Gandul, Cinere", "lt": 84, "lb": 90, "lantai": "2", "kt": 2, "km": 2, "mobil": 2, "surat": "SHM", "listrik": 2200, "plus": "Fully furnished: 3 AC LG, kitchen set, kulkas, oven, kasur, TV, lemari custom.\nCluster one gate, banyak pohon.\n7 km atau 20 menit ke MRT Fatmawati, 10 menit ke tol Brigif (menurut iklan).", "catatan": "Harga nego.\nPernah diiklankan Rp1,65 miliar oleh MRT House (20 Mei 2026), lalu Rp1,4 miliar oleh rizkilahjailani (28 Juli 2026).\nRumah second tahun 2019. Ada IMB dan PBB.\nAir tanah.", "kontak": "rizkilahjailani di Threads", "foto": ["media/cinere84-1.jpg", "media/cinere84-2.jpg", "media/cinere84-3.jpg", "media/cinere84-4.jpg"], "status": "rencana", "dibuat": 1798041703867, "u": 1798046663078, "daerah": "Cinere"}, {"id": "rempoa72", "nama": "Rempoa, cluster LT 72", "harga": 1750000000, "lokasi": "Rempoa, Tangerang Selatan", "lt": 72, "lb": 110, "lantai": "3", "kt": "3+1", "km": 2, "surat": "SHM", "listrik": 2200, "plus": "Semi furnished.\nDi dalam cluster.\n2 km dari MRT Lebak Bulus (menurut iklan).", "catatan": "Kamar +1 adalah kamar pembantu.\nRumah second. Ada IMB.\nAir sumur pompa.\nIklan Threads 28 Maret 2026.", "kontak": "Zumi (MRT House) 0811-8808-8080", "foto": ["media/rempoa-1.jpg", "media/rempoa-2.jpg"], "status": "rencana", "dibuat": 1798041703868, "u": 1798046663078, "daerah": "Ciputat"}, {"id": "cirendeu87", "nama": "Cirendeu, hook LT 87", "harga": 1350000000, "lokasi": "Cirendeu", "lt": 87, "lb": 100, "kt": 2, "km": 2, "surat": "SHM", "listrik": 2200, "plus": "Posisi hook, cluster one gate.\nCarport luas.\nFull bata merah, bonus kitchen set.\nBisa dibuat jadi 3 kamar.\n5 km dari MRT Lebak Bulus (menurut iklan).", "catatan": "Rumah second. Ada IMB.\nHadap utara.\nIklan Threads 16 Januari 2026.", "kontak": "Zumi (MRT House) 0811-8808-8080", "foto": ["media/cirendeu87-1.jpg", "media/cirendeu87-2.jpg"], "status": "rencana", "dibuat": 1798041703869, "u": 1798046663078, "daerah": "Cirendeu"}, {"id": "cinere114", "nama": "Cinere, LT 114", "harga": 1600000000, "lokasi": "Cinere", "lt": 114, "lb": 135, "lantai": "2", "kt": "3+1", "km": "3+1", "catatan": "Harga nego.\nIklan Threads 7 Mei 2026.", "kontak": "zaidfarhand di Threads", "foto": ["media/cinere114-1.jpg", "media/cinere114-2.jpg"], "status": "rencana", "dibuat": 1798041703870, "u": 1798046663078, "daerah": "Cinere"}, {"id": "belle", "nama": "Belle Legoso", "harga": 1350000000, "lokasi": "Belle Legoso, Cirendeu", "kt": "2+1", "surat": "SHM", "plus": "Di dalam cluster.\n10 menit ke stasiun MRT (menurut iklan).", "catatan": "Harga nego.\nIklan Threads 24 Maret 2026.", "kontak": "nr.pro08 di Threads, 0895-0378-4910", "foto": ["media/belle-1.jpg"], "status": "rencana", "dibuat": 1798041703871, "u": 1798046663078, "daerah": "Cirendeu"}, {"id": "puspa", "nama": "Puspa Asri Cirendeu", "harga": 1400000000, "lokasi": "Puspa Asri, Cirendeu", "kt": 4, "km": 3, "surat": "SHM", "plus": "Di dalam cluster.\n10 menit ke stasiun MRT (menurut iklan).", "catatan": "Harga nego.\nIklan Threads 24 Maret 2026.", "kontak": "nr.pro08 di Threads, 0895-0378-4910", "foto": ["media/puspa-1.jpg"], "status": "rencana", "dibuat": 1798041703872, "u": 1798046663078, "daerah": "Cirendeu"}, {"id": "pendowo", "nama": "Jl Pendowo Limo, Cinere", "harga": 499000000, "lokasi": "Jl Pendowo, Limo, Cinere, Depok", "lantai": "2", "kt": 3, "km": 2, "catatan": "Di iklan tertulis \"Best Price Rp 499 (Cash)\", dibaca Rp499 juta. Perlu dipastikan ke penjual.\nCicilan KPR Rp3 jutaan, flat berjenjang (menurut iklan).", "kontak": "zukizukizuuu di Threads, 0812-7492-6417", "foto": ["media/pendowo-1.jpg", "media/pendowo-2.jpg"], "status": "rencana", "dibuat": 1798041703873, "u": 1798046663078, "daerah": "Cinere"}, {"id": "avyana", "status": "sudah", "nama": "Avyana Limo Cinere", "harga": 1400000000, "lokasi": "Avyana, Limo, Cinere", "foto": ["media/avyana-1.jpg", "media/avyana-2.jpg", "media/avyana-3.jpg", "media/avyana-4.jpg", "media/avyana-5.jpg", "media/avyana-6.jpg", "media/avyana-video1.mp4", "media/avyana-video2.mp4"], "dibuat": 1798041703874, "u": 1798046663078, "lt": 62, "lb": 101, "kt": 3, "km": 2, "daerah": "Cinere"}, {"id": "jagakarsa", "status": "sudah", "nama": "Greenleaf Jagakarsa (indent)", "harga": 1200000000, "lokasi": "Greenleaf, Jagakarsa, Jakarta Selatan", "catatan": "Indent 6 bulan dari Oktober 2026, jadi perkiraan selesai sekitar April 2027.", "foto": ["media/jagakarsa-1.jpg", "media/jagakarsa-2.jpg", "media/jagakarsa-3.jpg", "media/jagakarsa-4.jpg", "media/jagakarsa-5.jpg", "media/jagakarsa-video1.mp4"], "dibuat": 1798041703875, "u": 1798046663078, "lt": 66, "lb": 109, "kt": 3, "km": 2, "daerah": "Jagakarsa"}, {"id": "payon", "dibuat": 1798042378931, "u": 1798046663078, "status": "rencana", "nama": "Cluster Payon Ponca", "harga": 1650000000, "lokasi": "Cluster Payon Ponca, Ciputat Timur", "maps": "https://www.google.com/maps/search/?api=1&query=Cluster%20Payon%20Ponca", "lt": 106, "lb": 111, "lantai": "2", "kt": "3+1", "km": "3+1", "plus": "One gate system, security 24 jam.\nDekat Pondok Cabe dan Cirendeu.", "catatan": "Bisa dibantu KPR (menurut iklan).", "foto": ["media/payon-1.jpg", "media/payon-2.jpg", "media/payon-3.jpg"], "daerah": "Ciputat"}, {"id": "cinere75", "nama": "Cinere, cluster LT 75", "harga": 880000000, "lokasi": "Cinere", "lt": 75, "lb": 95, "lantai": "1,5", "kt": 3, "km": 2, "surat": "SHM", "plus": "Cluster one gate, menempel Jakarta Selatan (menurut iklan).\nAda taman depan.", "catatan": "Dijual cepat. Ada IMB dan PBB.\nAda carport.\nIklan Threads 12 Agustus 2026.", "kontak": "ikoaikoaja di Threads", "status": "rencana", "dibuat": 1798042967732, "u": 1798046663078, "foto": ["media/cinere75-1.jpg"], "daerah": "Cinere"}, {"id": "hauz", "nama": "The Hauz Premiere", "harga": 1000000000, "ht": "Di bawah Rp1 miliar", "lokasi": "The Hauz Premiere, Jakarta Selatan", "kt": 3, "km": 2, "plus": "2 km dari KRL Tanjung Barat, 5 menit dari Ragunan, 10 menit ke Cilandak Town Square (menurut iklan).\nRuang keluarga open space, dapur terpisah.\nSkylight di tangga, banyak jendela.", "catatan": "Harga pasti belum disebut di iklan.\nNama diambil dari papan gerbang di foto.\nIklan Threads 14 Oktober 2026.", "kontak": "properti_tiaraandini di Threads, 0882-9753-1308", "status": "rencana", "dibuat": 1798042967733, "u": 1798046663078, "foto": ["media/hauz-1.jpg", "media/hauz-2.jpg"], "daerah": "Jakarta Selatan"}, {"id": "ciputat72", "nama": "Ciputat, tipe 75/72", "harga": 1000000000, "ht": "Rp1 miliaran", "lokasi": "Ciputat", "lt": 72, "lb": 75, "plus": "Siap huni.\nTidak masuk gang (menurut iklan).", "catatan": "Promo cash Rp900 jutaan.\nTipe 75/72 dibaca LB 75 dan LT 72, perlu dipastikan.", "kontak": "thinashabila di Threads", "status": "rencana", "dibuat": 1798042967734, "u": 1798046663078, "foto": ["media/ciputat72-1.jpg", "media/ciputat72-2.jpg"], "daerah": "Ciputat"}, {"id": "aren", "nama": "Pondok Aren Bintaro", "harga": 900000000, "ht": "Rp900 jutaan", "lokasi": "Pondok Aren, Bintaro", "catatan": "Iklan hanya menyebut lokasi dan harga.", "kontak": "dhans.property di Threads", "status": "rencana", "dibuat": 1798042967735, "u": 1798046663078, "foto": ["media/aren-1.jpg"], "daerah": "Bintaro"}, {"id": "jaga50", "nama": "Jagakarsa, cluster kontemporer LT 50", "harga": 989000000, "lokasi": "Jagakarsa, Jakarta Selatan", "lt": 50, "lb": 120, "lantai": "2", "kt": "3+1", "km": 4, "mobil": 1, "plus": "Cluster one gate, bebas banjir (menurut iklan).\nDekat tol Kukusan, Desari dan TB Simatupang.\nDekat halte Universitas Pancasila.", "catatan": "Harga nego. Tersedia 26 unit, ini kavling B-C.\nBisa cash keras, cash bertahap atau KPR.\nGambar di iklan tampaknya desain 3D, bukan foto rumah jadi.", "kontak": "argadherii di Threads", "status": "rencana", "dibuat": 1798042967736, "u": 1798046663078, "foto": ["media/jaga50-1.jpg"], "daerah": "Jagakarsa"}, {"id": "ciputatk", "nama": "Ciputat, cluster siap huni", "harga": 800000000, "ht": "Mulai Rp800 jutaan", "lokasi": "Ciputat, Tangerang Selatan", "plus": "Siap huni, cluster sudah tenang.\nDekat MRT dan tol (menurut iklan).", "catatan": "1 lantai mulai Rp800 jutaan, 2 lantai mulai Rp900 jutaan.\nKemungkinan cluster yang sama dengan Grand Cendrawasih, karena papan peringatan dan tamannya mirip. Perlu dipastikan.", "kontak": "katalog.rumah.depok di Threads", "status": "rencana", "dibuat": 1798042967737, "u": 1798046663078, "foto": ["media/ciputatk-1.jpg"], "daerah": "Ciputat"}, {"id": "kahfi", "nama": "M. Kahfi 2 Jagakarsa", "harga": 1150000000, "lokasi": "Jl M. Kahfi 2, Jagakarsa, Jakarta Selatan", "lt": 64, "lb": 120, "kt": 3, "km": 3, "mobil": 1, "surat": "SHM", "listrik": 2200, "plus": "Cluster one gate.\nDekat Setu Babakan, Pasar Lenteng Agung dan stasiun commuter line (menurut iklan).", "catatan": "Harga nego. Ada IMB dan PBB.", "kontak": "Kenduriland Property, 0818-0636-3664", "status": "rencana", "dibuat": 1798042967738, "u": 1798046663078, "foto": ["media/kahfi-1.jpg", "media/kahfi-2.jpg"], "daerah": "Jagakarsa"}, {"id": "ciputat110", "nama": "Ciputat, cluster dengan clubhouse", "harga": 1200000000, "lokasi": "Ciputat", "lb": 110, "kt": 3, "plus": "Ada clubhouse dengan kolam renang.\n12 menit dari MRT Lebak Bulus, 8 menit dari tol Pamulang (menurut iklan).", "catatan": "DP 0% (menurut iklan).", "kontak": "indabelindaa di Threads", "status": "rencana", "dibuat": 1798042967739, "u": 1798046663078, "foto": ["media/ciputat110-1.jpg", "media/ciputat110-2.jpg"], "daerah": "Ciputat"}, {"id": "gandul118", "nama": "Gandul Cinere, cluster LB 118", "harga": 1025000000, "lokasi": "Gandul, Cinere, Depok", "lt": 84, "lb": 118, "kt": "4+1", "km": 2, "mobil": 2, "surat": "SHM", "catatan": "Harga bersih untuk pemilik. Pajak dan notaris ditanggung pembeli.\nTurun dari Rp1,45 miliar, lalu Rp1,15 miliar.\nHadap selatan. Ada IMB dan PBB.", "kontak": "0877-5580-0109", "status": "rencana", "dibuat": 1798042967740, "u": 1798046663078, "foto": ["media/gandul118-1.jpg", "media/gandul118-2.jpg"], "daerah": "Cinere"}, {"id": "atc", "status": "sudah", "nama": "ATC Project (hook, indent)", "harga": 1150000000, "plus": "Posisi hook.", "catatan": "Indent sampai sekitar Desember 2026 atau Januari 2027, perlu dipastikan.", "dibuat": 1798042967741, "u": 1798046727468, "foto": ["media/atc-1.jpg", "media/atc-2.jpg", "media/atc-3.jpg", "media/atc-4.jpg", "media/atc-5.jpg", "media/atc-6.jpg", "media/atc-7.jpg", "media/atc-video1.mp4", "media/atc-video2.mp4"], "daerah": "Ciputat", "lokasi": "Jl Cendrawasih Raya, Ciputat"}, {"id": "gc", "status": "sudah", "nama": "Grand Cendrawasih Ciputat", "harga": 1100000000, "lokasi": "Grand Cendrawasih, Ciputat", "kt": 3, "km": 2, "catatan": "Bagian dalam belum selesai saat difoto: dinding belum dicat dan plafon belum rapi.", "dibuat": 1798042967742, "u": 1798046663078, "foto": ["media/gc-1.jpg", "media/gc-2.jpg", "media/gc-3.jpg", "media/gc-4.jpg"], "daerah": "Ciputat"}]</script>
+<script id="app">{
+const $=i=>document.getElementById(i);
+const shell=$('root').outerHTML,css=$('css').textContent,app=$('app').textContent;
+const meta=document.querySelector('meta[name="claude:search"]')?.content||'';
+const homes=JSON.parse($('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST={rencana:'Akan disurvey',sudah:'Sudah disurvey',coret:'Dicoret'};
+const AREA=['Jagakarsa','Cinere','Ciputat','Cirendeu','Bintaro','Serpong','Jakarta Selatan'],KOSONG='Belum diketahui';
+const daerah=h=>(h.daerah||'').trim()||KOSONG;
+const rank=a=>a===KOSONG?99:AREA.includes(a)?AREA.indexOf(a):50;
+const areas=L=>[...new Set(L.map(daerah))].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
+const F=[['nama','Nama rumah','text','','Mis. Cluster Melati blok B2'],['status','Status','status','h'],['nilai','Nilai dari saya','nilai','h'],
+['harga','Harga (rupiah)','num','','Mis. 1.250.000.000'],['daerah','Daerah','text','','Mis. Cinere'],['lokasi','Lokasi atau alamat','text',''],['tgl','Tanggal survey','date','h'],['jam','Jam','time','h'],
+['lt','Luas tanah m²','num','t'],['lb','Luas bangunan m²','num','t'],['lantai','Lantai','text','t'],['kt','Kamar tidur','text','t'],['km','Kamar mandi','text','t'],['mobil','Muat mobil','num','t'],
+['surat','Sertifikat','surat','h'],['listrik','Listrik (watt)','num','h'],['plus','Kelebihan','area',''],['minus','Kekurangan','area',''],['catatan','Catatan lain','area',''],
+['iklan','Link iklan','url','','https://'],['tiktok','Link video TikTok','url','','https://'],['maps','Link Google Maps','url','','https://'],['kontak','Kontak penjual atau agen','text','','Terlihat oleh semua yang punya link']];
+let tab='semua',area='semua',sort='baru',q='',table=false,draft=null,artifact=null,assets=null,edit=false,busy=false,tt=0;
+const toast=(m,keep)=>{clearTimeout(tt);const t=$('toast');t.textContent=m;t.hidden=false;const d=document.querySelector('dialog[open]');(d||$('root')).append(t);if(!keep)tt=setTimeout(()=>t.hidden=true,5000)};
+const dec=n=>n.toLocaleString('id-ID',{maximumFractionDigits:3});
+const rp=v=>!v?'Harga belum ada':v>=1e9?'Rp'+dec(v/1e9)+' miliar':v>=1e6?'Rp'+dec(v/1e6)+' juta':'Rp'+dec(v);
+const hrg=h=>h.ht||rp(h.harga);
+const day=h=>h.tgl?new Date(h.tgl+'T00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(h.jam?', '+h.jam.replace(':','.'):''):'';
+const stars=n=>n?n+' dari 5':'';
+// foto: 'media/x.jpg' = berkas di samping halaman; selain itu id unggahan; awalan 'v:' = video
+const vid=f=>/^v:|\.(mp4|webm)$/.test(f);
+const src=f=>/^media\/[\w.-]+$/.test(f)?f:'/_blob/'+encodeURIComponent(f.replace(/^v:/,''));
+const cover=h=>(h.foto||[]).find(f=>!vid(f));
+const med=(f,alt)=>vid(f)?`<video src="${src(f)}#t=0.1" controls playsinline preload="metadata" aria-label="${esc(alt)}"></video>`:`<img src="${src(f)}" alt="${esc(alt)}">`;
+const ico='<svg viewBox="0 0 60 50" fill="currentColor" aria-hidden="true"><path d="M30 2L2 25h8v23h15V33h10v15h15V25h8z"/></svg>';
+const ukuran=h=>[h.lt&&'Tanah '+h.lt+' m²',h.lb&&'Bangunan '+h.lb+' m²'].filter(Boolean).join(', ');
+const kamar=h=>[h.kt&&h.kt+' kamar tidur',h.km&&h.km+' kamar mandi'].filter(Boolean).join(', ');
+const tag=h=>`<span class="tag ${h.status in ST?h.status:''}">${esc(ST[h.status])}</span>`;
+const card=h=>`<button type="button" class="card" data-id="${esc(h.id)}">${cover(h)?`<img class="pic" loading="lazy" alt="Foto ${esc(h.nama)}" src="${src(cover(h))}">`:`<div class="pic">${ico}</div>`}<span class="tx">${tag(h)}<h3>${esc(h.nama)}</h3><span class="price">${esc(hrg(h))}</span>${h.lokasi?`<span class="s">${esc(h.lokasi)}</span>`:''}${ukuran(h)?`<span>${esc(ukuran(h))}</span>`:''}${kamar(h)?`<span>${esc(kamar(h))}</span>`:''}${h.nilai?`<span>Nilai ${stars(h.nilai)}</span>`:''}${h.tgl?`<span class="s">Survey ${esc(day(h))}</span>`:''}</span></button>`;
+function shown(){
+ const s=q.toLowerCase(),big=k=>(a,b)=>(b[k]||0)-(a[k]||0);
+ return homes.filter(h=>(tab==='semua'||h.status===tab)&&(area==='semua'||daerah(h)===area)&&((h.nama||'')+' '+(h.lokasi||'')+' '+(h.daerah||'')).toLowerCase().includes(s))
+ .sort({baru:big('dibuat'),nilai:big('nilai'),tanah:big('lt'),murah:(a,b)=>(a.harga||1/0)===(b.harga||1/0)?0:(a.harga||1/0)-(b.harga||1/0),jadwal:(a,b)=>((a.tgl||'9')+(a.jam||'')).localeCompare((b.tgl||'9')+(b.jam||''))}[sort]);
+}
+function draw(){
+ const n=k=>homes.filter(h=>h.status===k).length,d=new Date(),now=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const next=homes.filter(h=>h.status==='rencana'&&h.tgl>=now).sort((a,b)=>(a.tgl+(a.jam||'')).localeCompare(b.tgl+(b.jam||'')))[0];
+ $('sum').textContent=!homes.length?'Rumah yang akan dan sudah disurvey terkumpul di sini.':`${homes.length} rumah, ${n('sudah')} sudah disurvey.`+(next?` Survey berikutnya: ${next.nama}, ${day(next)}.`:'');
+ $('stat').innerHTML=[['semua','Semua',homes.length],...Object.entries(ST).map(([k,v])=>[k,v,n(k)])].map(([k,v,c])=>`<option value="${k}"${tab===k?' selected':''}>${v} (${c})</option>`).join('');
+ if(area!=='semua'&&!homes.some(h=>daerah(h)===area))area='semua';
+ const inTab=homes.filter(h=>tab==='semua'||h.status===tab);
+ $('areas').innerHTML=[['semua','Semua daerah',inTab.length],...areas(homes).map(a=>[a,a,inTab.filter(h=>daerah(h)===a).length])].map(([k,v,c])=>`<button type="button" data-area="${esc(k)}" aria-pressed="${area===k}">${esc(v)} (${c})</button>`).join('');
+ $('mode').textContent=table?'Lihat kartu':'Bandingkan';$('sort').value=sort;$('add').hidden=!edit;
+ if($('q').value!==q)$('q').value=q;
+ const L=shown();
+ $('list').innerHTML=!homes.length?`<div class="empty"><h2>Belum ada rumah di daftar</h2><p>${edit?'Mulai dari satu rumah yang sudah atau akan kamu survey. Nama saja cukup, sisanya bisa dilengkapi nanti.':'Rumah akan muncul di sini setelah ditambahkan.'}</p>${edit?'<button class="go" type="button" data-add>Tambah rumah pertama</button>':''}</div>`
+ :!L.length?'<div class="empty"><h2>Tidak ada yang cocok</h2><p>Coba kata pencarian atau status lain.</p></div>'
+ :table?`<div class="scroll"><table><thead><tr>${['Rumah','Daerah','Harga','Tanah','Bangunan','Kamar','Sertifikat','Nilai','Status'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${L.map(h=>`<tr>${[['Rumah',`<button type="button" data-id="${esc(h.id)}">${esc(h.nama)}</button>`],['Daerah',esc(daerah(h))],['Harga',esc(hrg(h))],['Tanah',h.lt?esc(h.lt)+' m²':'-'],['Bangunan',h.lb?esc(h.lb)+' m²':'-'],['Kamar',h.kt||h.km?`${esc(h.kt||'-')} tidur, ${esc(h.km||'-')} mandi`:'-'],['Sertifikat',esc(h.surat||'-')],['Nilai',stars(h.nilai)||'-'],['Status',esc(ST[h.status])]].map(([l,v])=>`<td data-l="${l}"><span>${v}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+ :areas(L).map(a=>{const G=L.filter(h=>daerah(h)===a);return `<section class="grp"><h2>${esc(a)} <span>${G.length} rumah</span></h2><div class="grid">${G.map(card).join('')}</div></section>`}).join('');
+}
+function detail(id){
+ const h=homes.find(x=>x.id===id);if(!h)return;
+ const link=(u,t)=>/^https:\/\//.test(u||'')?`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${t}</a>`:'';
+ const map=h.maps||(h.lokasi?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.lokasi):'');
+ const dl=[['Luas tanah',h.lt&&h.lt+' m²'],['Luas bangunan',h.lb&&h.lb+' m²'],['Harga per m² tanah',!h.ht&&h.harga&&h.lt&&rp(Math.round(h.harga/h.lt/1e5)*1e5)],['Lantai',h.lantai],['Kamar tidur',h.kt],['Kamar mandi',h.km],['Muat mobil',h.mobil],['Sertifikat',h.surat],['Listrik',h.listrik&&dec(h.listrik)+' watt'],['Tanggal survey',day(h)],['Nilai',stars(h.nilai)],['Kontak',h.kontak]].filter(x=>x[1]);
+ const part=(t,v)=>v?`<div><h3>${t}</h3><p class="pre">${esc(v)}</p></div>`:'';
+ $('det').innerHTML=`${h.foto?.length?`<div class="gal" tabindex="0" aria-label="Foto rumah, geser ke samping">${h.foto.map((f,i)=>med(f,(vid(f)?'Video ':'Foto ')+(i+1)+' '+h.nama)).join('')}</div>`:''}<div class="pad">${h.foto?.length>1?`<div class="row"><button type="button" data-go="-1">Sebelumnya</button><button type="button" data-go="1">Berikutnya</button></div>`:''}<div class="tx" style="padding:0">${tag(h)}<h2>${esc(h.nama)}</h2><p class="price">${esc(hrg(h))}</p><p class="s">${esc(h.lokasi)}</p></div>${dl.length?`<dl>${dl.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}<div class="pm">${part('Kelebihan',h.plus)}${part('Kekurangan',h.minus)}</div>${part('Catatan',h.catatan)}<div class="row">${link(map,'Buka di Google Maps')}${link(h.tiktok,'Tonton di TikTok')}${link(h.iklan,'Buka iklan')}<button type="button" data-copy="${esc(h.id)}">Salin ringkasan</button>${edit?`<button type="button" data-edit="${esc(h.id)}">Ubah</button>`:''}<button type="button" data-close>Tutup</button></div></div>`;
+ if(!$('det').open)$('det').showModal();$('det').scrollTop=0;
+}
+function thumbs(){$('th').innerHTML=draft.foto.map((f,i)=>`<div>${med(f,(vid(f)?'Video ':'Foto ')+(i+1))}<button type="button" data-rm="${i}">Hapus</button>${i?`<button type="button" data-top="${i}">Jadikan utama</button>`:''}</div>`).join('')}
+function form(h){
+ draft=h?{...h,foto:[...(h.foto||[])]}:{id:'r-'+Date.now().toString(36),dibuat:Date.now(),status:'rencana',foto:[]};openForm();
+}
+function openForm(){
+ const old=homes.some(x=>x.id===draft.id),opt=(a,v)=>a.map(([k,t])=>`<option value="${k}"${String(v??'')===k?' selected':''}>${t}</option>`).join('');
+ const ctl=([k,,t,,p])=>{const v=draft[k]??'',a=`id="f-${k}" data-k="${k}"`;
+  return t==='status'?`<select ${a}>${opt(Object.entries(ST),v)}</select>`:t==='nilai'?`<select ${a}>${opt([['','Belum dinilai'],['5','5, suka sekali'],['4','4, suka'],['3','3, cukup'],['2','2, kurang'],['1','1, tidak cocok']],v)}</select>`
+  :t==='surat'?`<select ${a}>${opt([['','Belum tahu'],...['SHM','HGB','PPJB','AJB','Girik','Lainnya'].map(x=>[x,x])],v)}</select>`:t==='area'?`<textarea rows="3" ${a}>${esc(v)}</textarea>`
+  :`<input ${a} ${k==='daerah'?'list="dl-area"':''} type="${t==='num'?'text':t}" ${t==='num'?'inputmode="numeric"':''} ${k==='nama'?'required':''} placeholder="${esc(p)}" value="${esc(t==='num'&&v?dec(v):v)}">`};
+ $('edit').innerHTML=`<form class="pad" autocomplete="off"><datalist id="dl-area">${[...new Set([...AREA,...areas(homes)])].filter(x=>x!==KOSONG).map(x=>`<option value="${esc(x)}">`).join('')}</datalist><h2>${old?'Ubah data rumah':'Tambah rumah'}</h2><div class="f">${F.map(f=>`<label class="${f[3]}">${f[1]}${ctl(f)}${f[0]==='harga'?`<span class="s" id="hr">${draft.harga?esc(hrg(draft)):''}</span>`:''}</label>`).join('')}${assets?'<label>Foto atau video, bisa pilih beberapa sekaligus<input id="up" type="file" accept="image/*,video/mp4,video/webm" multiple></label>':''}</div><div class="th" id="th"></div><div class="row"><button class="go" id="save">Simpan</button><button type="button" data-cancel>Batal</button>${old?'<button type="button" id="del">Hapus rumah</button>':''}</div></form>`;
+ thumbs();if(!$('edit').open)$('edit').showModal();
+}
+function page(list){
+ const J=JSON.stringify(list).replace(/</g,'\\u003c'),E='<\/script>';
+ return `<!DOCTYPE html>\n<html lang="id"><head><meta charset="utf-8"><title>${esc(document.title)}</title>\n<meta name="claude:search" content="${esc(meta)}">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<style id="css">${css}</style></head><body>\n${shell}\n<script type="application/json" id="data">${J}${E}\n<script id="app">${app}${E}\n</body></html>`;
+}
+async function publish(list){
+ if(busy)return;busy=true;$('save').disabled=true;toast('Menyimpan…',true);
+ try{await artifact.publish(page(list));homes.splice(0,homes.length,...list);draft=null;$('edit').close();draw();toast('Tersimpan')}
+ catch(e){toast(e?.code==='conflict'?'Daftar baru saja diubah dari perangkat lain. Setelah halaman dimuat ulang, tekan Simpan lagi.':'Gagal menyimpan. Isianmu masih ada, coba tekan Simpan lagi.')}
+ busy=false;if($('save'))$('save').disabled=false;
+}
+async function shrink(f){
+ const u=URL.createObjectURL(f);
+ try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+ return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('blob')),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}
+}
+async function upload(inp){
+ const d=draft,fs=[...inp.files];let bad=0;inp.disabled=true;$('save').disabled=true;
+ for(let i=0;i<fs.length;i++){toast(`Mengunggah berkas ${i+1} dari ${fs.length}…`,true);try{const v=fs[i].type.startsWith('video/'),a=await assets.upload(v?fs[i]:await shrink(fs[i]));d.foto.push((v?'v:':'')+a.id);if(draft===d)thumbs()}catch{bad++}}
+ inp.value='';inp.disabled=false;if($('save'))$('save').disabled=false;keep();
+ toast(bad?`${bad} berkas gagal diunggah. Pakai JPG, PNG atau MP4 di bawah 32 MB.`:'Berkas siap. Tekan Simpan.');
+}
+const keep=()=>window.claude?.hot?.snapshot?.(()=>({draft,tab,area,sort,q,table}));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.area){area=d.area;draw()}
+ else if(b.id==='mode'){table=!table;draw()}
+ else if(b.id==='add'||'add' in d)form();
+ else if(d.id)detail(d.id);
+ else if('close' in d)$('det').close();
+ else if(d.go){const g=$('det').querySelector('.gal');g.scrollBy({left:d.go*g.clientWidth})}
+ else if(d.edit){$('det').close();form(homes.find(h=>h.id===d.edit))}
+ else if('cancel' in d){if(!busy){draft=null;$('edit').close()}}
+ else if(d.rm){draft.foto.splice(+d.rm,1);thumbs()}
+ else if(d.top){draft.foto.unshift(draft.foto.splice(+d.top,1)[0]);thumbs()}
+ else if(b.id==='del'){if(b.dataset.sure)publish(homes.filter(h=>h.id!==draft.id));else{b.dataset.sure=1;b.textContent='Yakin hapus? Tekan lagi'}}
+ else if(d.copy){const h=homes.find(x=>x.id===d.copy);navigator.clipboard.writeText([h.nama,hrg(h),h.lokasi,ukuran(h),kamar(h),h.surat,h.plus&&'Kelebihan: '+h.plus,h.minus&&'Kekurangan: '+h.minus,h.maps,h.tiktok||h.iklan].filter(Boolean).join('\n')).then(()=>toast('Ringkasan disalin, tinggal tempel di WhatsApp.'),()=>toast('Browser ini menolak menyalin.'))}
+ keep();
+});
+$('edit').addEventListener('cancel',e=>{e.preventDefault()});
+$('edit').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||!draft)return;const t=F.find(f=>f[0]===k)[2];let v=e.target.value;
+ if(t==='num'){v=+v.replace(/\D/g,'')||'';e.target.value=v?dec(v):''}if(k==='nilai')v=+v||'';draft[k]=v;if(k==='harga')delete draft.ht;if(k==='harga')$('hr').textContent=v?rp(v):'';keep()});
+$('edit').addEventListener('change',e=>{if(e.target.id==='up'&&e.target.files.length)upload(e.target)});
+$('edit').addEventListener('submit',e=>{e.preventDefault();if(!artifact){toast('Penyimpanan belum siap, tunggu sebentar lalu coba lagi.');return}
+ if(!(draft.nama||'').trim()){toast('Isi nama rumah dulu.');return}
+ draft.u=Date.now();keep();const h={...draft,nama:draft.nama.trim()};for(const k in h)if(h[k]==='')delete h[k];
+ publish(homes.some(x=>x.id===h.id)?homes.map(x=>x.id===h.id?h:x):[...homes,h])});
+$('q').addEventListener('input',e=>{q=e.target.value;draw();keep()});
+$('stat').addEventListener('change',e=>{tab=e.target.value;draw();keep()});
+$('sort').addEventListener('change',e=>{sort=e.target.value;draw();keep()});
+document.addEventListener('keydown',e=>{const g=$('det').querySelector('.gal');if($('det').open&&g&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();g.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*g.clientWidth})}});
+let pending=null;
+const restore=()=>{if(edit&&pending){draft=pending;pending=null;openForm()}};
+const start=d=>{d=d||{};tab=d.tab||tab;area=d.area||area;sort=d.sort||sort;q=d.q||q;table=!!d.table;const p=d.draft;if(p&&!(p.u&&homes.some(h=>h.id===p.id&&h.u===p.u)))pending=p;draw();restore()};
+draw();const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data);
+(async()=>{const c=window.claude;if(!c?.use)return;
+ const user=await c.use('user');if(!await user?.canEdit())return;
+ [artifact,assets]=await Promise.all([c.use('artifact'),c.use('assets')]);
+ if(!artifact)return;edit=true;draw();restore();
+})().catch(()=>{});
+}</script>
+</body></html>
