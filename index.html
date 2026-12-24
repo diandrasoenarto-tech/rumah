@@ -38,6 +38,7 @@ div.pic{display:grid;place-items:center;color:var(--navy)}div.pic svg{width:35%}
 .price{font-size:23px;font-weight:700;line-height:1.25;color:var(--navy)}
 .s{color:var(--soft);font-size:16px}
 .tag{justify-self:start;font-size:15px;padding:2px 8px;border-radius:3px;background:var(--pale);color:var(--navy)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag.over{background:#fde8e6;color:#9b1c1c;font-weight:700}
 .tag.sudah{background:var(--navy);color:#fff}.tag.coret{text-decoration:line-through}
 .empty{background:var(--pale);padding:28px;display:grid;gap:12px;justify-items:start}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}
@@ -93,6 +94,7 @@ const toast=(m,keep)=>{clearTimeout(tt);const t=$('toast');t.textContent=m;t.hid
 const dec=n=>n.toLocaleString('id-ID',{maximumFractionDigits:3});
 const rp=v=>!v?'Harga belum ada':v>=1e9?'Rp'+dec(v/1e9)+' miliar':v>=1e6?'Rp'+dec(v/1e6)+' juta':'Rp'+dec(v);
 const hrg=h=>h.ht||rp(h.harga);
+const BUDGET=1200000000,over=h=>+h.harga>BUDGET;
 const day=h=>h.tgl?new Date(h.tgl+'T00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(h.jam?', '+h.jam.replace(':','.'):''):'';
 const stars=n=>n?n+' dari 5':'';
 // foto: 'media/x.jpg' = berkas di samping halaman; selain itu id unggahan; awalan 'v:' = video
@@ -103,7 +105,7 @@ const med=(f,alt)=>vid(f)?`<video src="${src(f)}#t=0.1" controls playsinline pre
 const ico='<svg viewBox="0 0 60 50" fill="currentColor" aria-hidden="true"><path d="M30 2L2 25h8v23h15V33h10v15h15V25h8z"/></svg>';
 const ukuran=h=>[h.lt&&'Tanah '+h.lt+' m²',h.lb&&'Bangunan '+h.lb+' m²'].filter(Boolean).join(', ');
 const kamar=h=>[h.kt&&h.kt+' kamar tidur',h.km&&h.km+' kamar mandi'].filter(Boolean).join(', ');
-const tag=h=>`<span class="tag ${h.status in ST?h.status:''}">${esc(ST[h.status])}</span>`;
+const tag=h=>`<span class="tags"><span class="tag ${h.status in ST?h.status:''}">${esc(ST[h.status])}</span>${over(h)?'<span class="tag over">Overbudget</span>':''}</span>`;
 const card=h=>`<button type="button" class="card" data-id="${esc(h.id)}">${cover(h)?`<img class="pic" loading="lazy" alt="Foto ${esc(h.nama)}" src="${src(cover(h))}">`:`<div class="pic">${ico}</div>`}<span class="tx">${tag(h)}<h3>${esc(h.nama)}</h3><span class="price">${esc(hrg(h))}</span>${h.lokasi?`<span class="s">${esc(h.lokasi)}</span>`:''}${ukuran(h)?`<span>${esc(ukuran(h))}</span>`:''}${kamar(h)?`<span>${esc(kamar(h))}</span>`:''}${h.nilai?`<span>Nilai ${stars(h.nilai)}</span>`:''}${h.tgl?`<span class="s">Survey ${esc(day(h))}</span>`:''}</span></button>`;
 function shown(){
  const s=q.toLowerCase(),big=k=>(a,b)=>(b[k]||0)-(a[k]||0);
@@ -123,7 +125,7 @@ function draw(){
  const L=shown();
  $('list').innerHTML=!homes.length?`<div class="empty"><h2>Belum ada rumah di daftar</h2><p>${edit?'Mulai dari satu rumah yang sudah atau akan kamu survey. Nama saja cukup, sisanya bisa dilengkapi nanti.':'Rumah akan muncul di sini setelah ditambahkan.'}</p>${edit?'<button class="go" type="button" data-add>Tambah rumah pertama</button>':''}</div>`
  :!L.length?'<div class="empty"><h2>Tidak ada yang cocok</h2><p>Coba kata pencarian atau status lain.</p></div>'
- :table?`<div class="scroll"><table><thead><tr>${['Rumah','Daerah','Harga','Tanah','Bangunan','Kamar','Sertifikat','Nilai','Status'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${L.map(h=>`<tr>${[['Rumah',`<button type="button" data-id="${esc(h.id)}">${esc(h.nama)}</button>`],['Daerah',esc(daerah(h))],['Harga',esc(hrg(h))],['Tanah',h.lt?esc(h.lt)+' m²':'-'],['Bangunan',h.lb?esc(h.lb)+' m²':'-'],['Kamar',h.kt||h.km?`${esc(h.kt||'-')} tidur, ${esc(h.km||'-')} mandi`:'-'],['Sertifikat',esc(h.surat||'-')],['Nilai',stars(h.nilai)||'-'],['Status',esc(ST[h.status])]].map(([l,v])=>`<td data-l="${l}"><span>${v}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+ :table?`<div class="scroll"><table><thead><tr>${['Rumah','Daerah','Harga','Tanah','Bangunan','Kamar','Sertifikat','Nilai','Status'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${L.map(h=>`<tr>${[['Rumah',`<button type="button" data-id="${esc(h.id)}">${esc(h.nama)}</button>`],['Daerah',esc(daerah(h))],['Harga',esc(hrg(h))+(over(h)?' <span class="tag over">Overbudget</span>':'')],['Tanah',h.lt?esc(h.lt)+' m²':'-'],['Bangunan',h.lb?esc(h.lb)+' m²':'-'],['Kamar',h.kt||h.km?`${esc(h.kt||'-')} tidur, ${esc(h.km||'-')} mandi`:'-'],['Sertifikat',esc(h.surat||'-')],['Nilai',stars(h.nilai)||'-'],['Status',esc(ST[h.status])]].map(([l,v])=>`<td data-l="${l}"><span>${v}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  :areas(L).map(a=>{const G=L.filter(h=>daerah(h)===a);return `<section class="grp"><h2>${esc(a)} <span>${G.length} rumah</span></h2><div class="grid">${G.map(card).join('')}</div></section>`}).join('');
 }
 function detail(id){
