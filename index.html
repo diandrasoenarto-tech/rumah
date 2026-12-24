@@ -19,6 +19,7 @@ button:disabled{opacity:.55;cursor:wait}
 :focus-visible{outline:3px solid #4a90d9;outline-offset:2px}
 [hidden]{display:none!important}
 .top{background:var(--pale);border-bottom:1px solid var(--line);padding-block:16px;margin-bottom:26px}
+.view{background:var(--pale);padding-top:14px}.view .in{display:flex;gap:6px;border-bottom:2px solid var(--navy)}.view button{border-bottom:0;border-radius:5px 5px 0 0;flex:0 1 auto}.view button[aria-pressed=true]{background:var(--navy);color:#fff}
 .areas{display:flex;flex-wrap:wrap;gap:8px}
 .areas button{font-weight:400;padding-inline:12px}
 .areas button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
@@ -39,7 +40,7 @@ div.pic{display:grid;place-items:center;color:var(--navy)}div.pic svg{width:35%}
 .s{color:var(--soft);font-size:16px}
 .tag{justify-self:start;font-size:15px;padding:2px 8px;border-radius:3px;background:var(--pale);color:var(--navy)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tag.over{background:#fde8e6;color:#9b1c1c;font-weight:700}
-.tag.sudah{background:var(--navy);color:#fff}.tag.coret{background:#b91c1c;color:#fff;font-weight:700}.card:has(.tag.coret){border:2px solid #b91c1c}
+.tag.sudah{background:var(--navy);color:#fff}.tag.coret{background:#b91c1c;color:#fff;font-weight:700}.card:has(.tag.coret){background:#ececec;border-color:#bdbdbd;color:#555}.card:has(.tag.coret) .pic{filter:grayscale(1);opacity:.65}.card:has(.tag.coret) :is(.price,.s){color:#555}.card .why{border-top:1px solid #bdbdbd;padding-top:7px;margin-top:3px}
 .empty{background:var(--pale);padding:28px;display:grid;gap:12px;justify-items:start}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}
 th{background:var(--pale);color:var(--navy)}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -63,8 +64,8 @@ label *{font-weight:400}label.h{grid-column:span 3}label.t{grid-column:span 2}
 </style></head><body>
 <div id="root">
 <header><div class="in"><h1>Pilihan rumah keluarga</h1><p id="sum"></p></div></header>
-<main><div class="top"><div class="in"><div class="areas" id="areas" role="group" aria-label="Daerah"></div>
-<div class="bar"><label>Status<select id="stat"></select></label>
+<main><nav class="view"><div class="in" id="view" role="group" aria-label="Tampilan"></div></nav><div class="top"><div class="in"><div class="areas" id="areas" role="group" aria-label="Daerah"></div>
+<div class="bar"><label id="statl">Status<select id="stat"></select></label>
 <label>Urutkan<select id="sort"><option value="baru">Terbaru ditambah</option><option value="murah">Harga termurah</option><option value="tanah">Tanah terluas</option><option value="nilai">Nilai tertinggi</option><option value="jadwal">Jadwal survey</option></select></label>
 <label>Cari<input id="q" type="search" placeholder="Nama atau lokasi"></label>
 <button id="mode" type="button">Bandingkan</button><button id="add" class="go" type="button" hidden>Tambah rumah</button></div></div></div>
@@ -89,6 +90,7 @@ const F=[['nama','Nama rumah','text','','Mis. Cluster Melati blok B2'],['status'
 ['lt','Luas tanah m²','num','t'],['lb','Luas bangunan m²','num','t'],['lantai','Lantai','text','t'],['kt','Kamar tidur','text','t'],['km','Kamar mandi','text','t'],['mobil','Muat mobil','num','t'],
 ['surat','Sertifikat','surat','h'],['listrik','Listrik (watt)','num','h'],['plus','Kelebihan','area',''],['minus','Kekurangan','area',''],['catatan','Catatan lain','area',''],
 ['iklan','Link iklan','url','','https://'],['tiktok','Link video TikTok','url','','https://'],['maps','Link Google Maps','url','','https://'],['kontak','Kontak penjual atau agen','text','','Terlihat oleh semua yang punya link']];
+const inT=h=>tab==='semua'?h.status!=='coret':h.status===tab;
 let tab='semua',area='semua',sort='baru',q='',table=false,draft=null,artifact=null,assets=null,edit=false,busy=false,tt=0;
 const toast=(m,keep)=>{clearTimeout(tt);const t=$('toast');t.textContent=m;t.hidden=false;const d=document.querySelector('dialog[open]');(d||$('root')).append(t);if(!keep)tt=setTimeout(()=>t.hidden=true,5000)};
 const dec=n=>n.toLocaleString('id-ID',{maximumFractionDigits:3});
@@ -106,24 +108,26 @@ const ico='<svg viewBox="0 0 60 50" fill="currentColor" aria-hidden="true"><path
 const ukuran=h=>[h.lt&&'Tanah '+h.lt+' m²',h.lb&&'Bangunan '+h.lb+' m²'].filter(Boolean).join(', ');
 const kamar=h=>[h.kt&&h.kt+' kamar tidur',h.km&&h.km+' kamar mandi'].filter(Boolean).join(', ');
 const tag=h=>`<span class="tags"><span class="tag ${h.status in ST?h.status:''}">${esc(ST[h.status])}</span>${over(h)?'<span class="tag over">Overbudget</span>':''}</span>`;
-const card=h=>`<button type="button" class="card" data-id="${esc(h.id)}">${cover(h)?`<img class="pic" loading="lazy" alt="Foto ${esc(h.nama)}" src="${src(cover(h))}">`:`<div class="pic">${ico}</div>`}<span class="tx">${tag(h)}<h3>${esc(h.nama)}</h3><span class="price">${esc(hrg(h))}</span>${h.lokasi?`<span class="s">${esc(h.lokasi)}</span>`:''}${ukuran(h)?`<span>${esc(ukuran(h))}</span>`:''}${kamar(h)?`<span>${esc(kamar(h))}</span>`:''}${h.nilai?`<span>Nilai ${stars(h.nilai)}</span>`:''}${h.tgl?`<span class="s">Survey ${esc(day(h))}</span>`:''}</span></button>`;
+const card=h=>`<button type="button" class="card" data-id="${esc(h.id)}">${cover(h)?`<img class="pic" loading="lazy" alt="Foto ${esc(h.nama)}" src="${src(cover(h))}">`:`<div class="pic">${ico}</div>`}<span class="tx">${tag(h)}<h3>${esc(h.nama)}</h3><span class="price">${esc(hrg(h))}</span>${h.lokasi?`<span class="s">${esc(h.lokasi)}</span>`:''}${ukuran(h)?`<span>${esc(ukuran(h))}</span>`:''}${kamar(h)?`<span>${esc(kamar(h))}</span>`:''}${h.nilai?`<span>Nilai ${stars(h.nilai)}</span>`:''}${h.tgl?`<span class="s">Survey ${esc(day(h))}</span>`:''}${h.status==='coret'&&h.minus?`<span class="why"><b>Alasan:</b> ${esc(h.minus)}</span>`:''}</span></button>`;
 function shown(){
  const s=q.toLowerCase(),big=k=>(a,b)=>(b[k]||0)-(a[k]||0);
- return homes.filter(h=>(tab==='semua'||h.status===tab)&&(area==='semua'||daerah(h)===area)&&((h.nama||'')+' '+(h.lokasi||'')+' '+(h.daerah||'')).toLowerCase().includes(s))
+ return homes.filter(h=>inT(h)&&(area==='semua'||daerah(h)===area)&&((h.nama||'')+' '+(h.lokasi||'')+' '+(h.daerah||'')).toLowerCase().includes(s))
  .sort({baru:big('dibuat'),nilai:big('nilai'),tanah:big('lt'),murah:(a,b)=>(a.harga||1/0)===(b.harga||1/0)?0:(a.harga||1/0)-(b.harga||1/0),jadwal:(a,b)=>((a.tgl||'9')+(a.jam||'')).localeCompare((b.tgl||'9')+(b.jam||''))}[sort]);
 }
 function draw(){
  const n=k=>homes.filter(h=>h.status===k).length,d=new Date(),now=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const next=homes.filter(h=>h.status==='rencana'&&h.tgl>=now).sort((a,b)=>(a.tgl+(a.jam||'')).localeCompare(b.tgl+(b.jam||'')))[0];
- $('sum').textContent=!homes.length?'Rumah yang akan dan sudah disurvey terkumpul di sini.':`${homes.length} rumah, ${n('sudah')} sudah disurvey.`+(next?` Survey berikutnya: ${next.nama}, ${day(next)}.`:'');
- $('stat').innerHTML=[['semua','Semua',homes.length],...Object.entries(ST).map(([k,v])=>[k,v,n(k)])].map(([k,v,c])=>`<option value="${k}"${tab===k?' selected':''}>${v} (${c})</option>`).join('');
- if(area!=='semua'&&!homes.some(h=>daerah(h)===area))area='semua';
- const inTab=homes.filter(h=>tab==='semua'||h.status===tab);
- $('areas').innerHTML=[['semua','Semua daerah',inTab.length],...areas(homes).map(a=>[a,a,inTab.filter(h=>daerah(h)===a).length])].map(([k,v,c])=>`<button type="button" data-area="${esc(k)}" aria-pressed="${area===k}">${esc(v)} (${c})</button>`).join('');
+ $('sum').textContent=!homes.length?'Rumah yang akan dan sudah disurvey terkumpul di sini.':`${homes.length-n('coret')} pilihan rumah, ${n('sudah')} sudah disurvey.`+(next?` Survey berikutnya: ${next.nama}, ${day(next)}.`:'');
+ $('stat').innerHTML=[['semua','Semua',homes.length-n('coret')],...Object.entries(ST).filter(([k])=>k!=='coret').map(([k,v])=>[k,v,n(k)])].map(([k,v,c])=>`<option value="${k}"${tab===k?' selected':''}>${v} (${c})</option>`).join('');
+ if(area!=='semua'&&!homes.some(h=>(h.status==='coret')===(tab==='coret')&&daerah(h)===area))area='semua';
+ const inTab=homes.filter(inT),side=homes.filter(h=>(h.status==='coret')===(tab==='coret'));
+ $('view').innerHTML=[['semua','Pilihan rumah',homes.length-n('coret')],['coret','Dicoret',n('coret')]].map(([k,v,c])=>`<button type="button" data-view="${k}" aria-pressed="${(tab==='coret')===(k==='coret')}">${v} (${c})</button>`).join('');$('statl').hidden=tab==='coret';
+ $('areas').innerHTML=[['semua','Semua daerah',inTab.length],...areas(side).map(a=>[a,a,inTab.filter(h=>daerah(h)===a).length])].map(([k,v,c])=>`<button type="button" data-area="${esc(k)}" aria-pressed="${area===k}">${esc(v)} (${c})</button>`).join('');
  $('mode').textContent=table?'Lihat kartu':'Bandingkan';$('sort').value=sort;$('add').hidden=!edit;
  if($('q').value!==q)$('q').value=q;
  const L=shown();
  $('list').innerHTML=!homes.length?`<div class="empty"><h2>Belum ada rumah di daftar</h2><p>${edit?'Mulai dari satu rumah yang sudah atau akan kamu survey. Nama saja cukup, sisanya bisa dilengkapi nanti.':'Rumah akan muncul di sini setelah ditambahkan.'}</p>${edit?'<button class="go" type="button" data-add>Tambah rumah pertama</button>':''}</div>`
+ :tab==='coret'&&!inTab.length?'<div class="empty"><h2>Belum ada rumah yang dicoret</h2></div>'
  :!L.length?'<div class="empty"><h2>Tidak ada yang cocok</h2><p>Coba kata pencarian atau status lain.</p></div>'
  :table?`<div class="scroll"><table><thead><tr>${['Rumah','Daerah','Harga','Tanah','Bangunan','Kamar','Sertifikat','Nilai','Status'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${L.map(h=>`<tr>${[['Rumah',`<button type="button" data-id="${esc(h.id)}">${esc(h.nama)}</button>`],['Daerah',esc(daerah(h))],['Harga',esc(hrg(h))+(over(h)?' <span class="tag over">Overbudget</span>':'')],['Tanah',h.lt?esc(h.lt)+' m²':'-'],['Bangunan',h.lb?esc(h.lb)+' m²':'-'],['Kamar',h.kt||h.km?`${esc(h.kt||'-')} tidur, ${esc(h.km||'-')} mandi`:'-'],['Sertifikat',esc(h.surat||'-')],['Nilai',stars(h.nilai)||'-'],['Status',h.status==='coret'?'<span class="tag coret">Dicoret</span>':esc(ST[h.status])]].map(([l,v])=>`<td data-l="${l}"><span>${v}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  :areas(L).map(a=>{const G=L.filter(h=>daerah(h)===a);return `<section class="grp"><h2>${esc(a)} <span>${G.length} rumah</span></h2><div class="grid">${G.map(card).join('')}</div></section>`}).join('');
@@ -174,7 +178,8 @@ async function upload(inp){
 const keep=()=>window.claude?.hot?.snapshot?.(()=>({draft,tab,area,sort,q,table}));
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.area){area=d.area;draw()}
+ if(d.view){tab=d.view;area='semua';draw()}
+ else if(d.area){area=d.area;draw()}
  else if(b.id==='mode'){table=!table;draw()}
  else if(b.id==='add'||'add' in d)form();
  else if(d.id)detail(d.id);
